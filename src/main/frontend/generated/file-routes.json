@@ -1,0 +1,42 @@
+[
+  {
+    "route": "",
+    "flowLayout": false,
+    "params": {},
+    "title": "Root Layout",
+    "children": [
+      {
+        "route": "",
+        "flowLayout": false,
+        "params": {},
+        "title": "Main"
+      },
+      {
+        "route": "app",
+        "flowLayout": false,
+        "params": {},
+        "title": "Dashboard Layout",
+        "children": [
+          {
+            "route": "",
+            "flowLayout": false,
+            "params": {},
+            "title": "Dashboard Page"
+          }
+        ]
+      },
+      {
+        "route": "auth",
+        "params": {},
+        "children": [
+          {
+            "route": "",
+            "flowLayout": false,
+            "params": {},
+            "title": "Home"
+          }
+        ]
+      }
+    ]
+  }
+]
