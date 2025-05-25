@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import {useNavigate, useParams} from "react-router"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
@@ -9,13 +9,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@/hooks/use-toast"
 import { ArrowLeft, Save, Plus, Trash2, FileCode, Shield } from "lucide-react"
 import { LocationBlock } from "@/components/location-block"
 import { ServerPreview } from "@/components/server-preview"
 
-export default function ServerDetailPage({ params }: { params: { id: string } }) {
-  const router = useRouter()
+export default function ServerDetailPage() {
+  const params = useParams()
+  const router = useNavigate()
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState("general")
   const [serverName, setServerName] = useState("example.com")
@@ -48,7 +49,7 @@ export default function ServerDetailPage({ params }: { params: { id: string } })
       title: isNewServer ? "Server created" : "Server updated",
       description: `Server ${serverName} has been ${isNewServer ? "created" : "updated"} successfully`,
     })
-    router.push("/dashboard/servers")
+    router("/app/servers")
   }
 
   const addLocation = () => {
@@ -82,7 +83,7 @@ export default function ServerDetailPage({ params }: { params: { id: string } })
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" onClick={() => router.push("/dashboard/servers")}>
+          <Button variant="outline" size="icon" onClick={() => router("/app/servers")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>

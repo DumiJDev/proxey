@@ -22,6 +22,120 @@
             "flowLayout": false,
             "params": {},
             "title": "Dashboard Page"
+          },
+          {
+            "route": "configs",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Configs Page"
+              }
+            ]
+          },
+          {
+            "route": "logs",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Logs Page"
+              }
+            ]
+          },
+          {
+            "route": "servers",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Servers Page"
+              },
+              {
+                "route": ":id",
+                "flowLayout": false,
+                "params": {
+                  ":id": "req"
+                },
+                "title": "Server Detail Page"
+              },
+              {
+                "route": "new",
+                "flowLayout": false,
+                "params": {},
+                "title": "New Server Page"
+              }
+            ]
+          },
+          {
+            "route": "settings",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Settings Page"
+              }
+            ]
+          },
+          {
+            "route": "upstream",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Upstream Page"
+              },
+              {
+                "route": ":id",
+                "flowLayout": false,
+                "params": {
+                  ":id": "req"
+                },
+                "title": "Upstream Detail Page"
+              },
+              {
+                "route": "new",
+                "flowLayout": false,
+                "params": {},
+                "title": "Upstream Detail Page"
+              }
+            ]
+          },
+          {
+            "route": "users",
+            "params": {},
+            "children": [
+              {
+                "route": "",
+                "flowLayout": false,
+                "params": {},
+                "title": "Users Page"
+              },
+              {
+                "route": ":id",
+                "flowLayout": false,
+                "params": {
+                  ":id": "req"
+                },
+                "title": "User Detail Page"
+              },
+              {
+                "route": "new",
+                "flowLayout": false,
+                "params": {},
+                "title": "User Detail Page"
+              }
+            ]
           }
         ]
       },

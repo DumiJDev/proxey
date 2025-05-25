@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import {Link} from "react-router"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Plus, Search, Users } from "lucide-react"
@@ -71,7 +71,7 @@ export default function UsersPage() {
           />
         </div>
         <Button asChild>
-          <Link href="/dashboard/users/new">
+          <Link to="/app/users/new">
             <Plus className="mr-2 h-4 w-4" />
             Add User
           </Link>
@@ -92,7 +92,7 @@ export default function UsersPage() {
           </p>
           {!searchQuery && (
             <Button className="mt-4" asChild>
-              <Link href="/dashboard/users/new">
+              <Link to="/app/users/new">
                 <Plus className="mr-2 h-4 w-4" />
                 Add User
               </Link>

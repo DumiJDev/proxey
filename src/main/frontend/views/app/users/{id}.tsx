@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import {useNavigate, useParams} from "react-router"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
@@ -10,12 +10,13 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@/hooks/use-toast"
 import { ArrowLeft, Save, Trash2, Shield, UserCog, User } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 
-export default function UserDetailPage({ params }: { params: { id: string } }) {
-  const router = useRouter()
+export default function UserDetailPage() {
+  const params = useParams()
+  const router = useNavigate()
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState("general")
 
@@ -44,7 +45,7 @@ export default function UserDetailPage({ params }: { params: { id: string } }) {
       title: isNewUser ? "User created" : "User updated",
       description: `User ${userData.name} has been ${isNewUser ? "created" : "updated"} successfully`,
     })
-    router.push("/dashboard/users")
+    router("/app/users")
   }
 
   const handleRoleChange = (role: string) => {
@@ -103,7 +104,7 @@ export default function UserDetailPage({ params }: { params: { id: string } }) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" onClick={() => router.push("/dashboard/users")}>
+          <Button variant="outline" size="icon" onClick={() => router("/app/users")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>

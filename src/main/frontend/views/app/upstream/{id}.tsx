@@ -1,20 +1,21 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import {useNavigate, useParams} from "react-router"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
-import { useToast } from "@/components/ui/use-toast"
+import { useToast } from "@/hooks/use-toast"
 import { ArrowLeft, Save, Plus, Trash2 } from "lucide-react"
 import { UpstreamServerBlock } from "@/components/upstream-server-block"
 import { UpstreamPreview } from "@/components/upstream-preview"
 
-export default function UpstreamDetailPage({ params }: { params: { id: string } }) {
-  const router = useRouter()
+export default function UpstreamDetailPage() {
+  const params = useParams()
+  const router = useNavigate()
   const { toast } = useToast()
   const isNewUpstream = params.id === "new"
 
@@ -52,7 +53,7 @@ export default function UpstreamDetailPage({ params }: { params: { id: string } 
       title: isNewUpstream ? "Upstream created" : "Upstream updated",
       description: `Upstream ${upstreamName} has been ${isNewUpstream ? "created" : "updated"} successfully`,
     })
-    router.push("/dashboard/upstream")
+    router("/app/upstream")
   }
 
   const addServer = () => {
@@ -88,7 +89,7 @@ export default function UpstreamDetailPage({ params }: { params: { id: string } 
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" onClick={() => router.push("/dashboard/upstream")}>
+          <Button variant="outline" size="icon" onClick={() => router("/app/upstream")}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>

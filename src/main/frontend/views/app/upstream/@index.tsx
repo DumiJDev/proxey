@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
+import {Link} from "react-router"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -68,7 +68,7 @@ export default function UpstreamPage() {
           />
         </div>
         <Button asChild>
-          <Link href="/dashboard/upstream/new">
+          <Link to="/app/upstream/new">
             <Plus className="mr-2 h-4 w-4" />
             Add Upstream
           </Link>
@@ -96,7 +96,7 @@ export default function UpstreamPage() {
               </p>
               {!searchQuery && (
                 <Button className="mt-4" asChild>
-                  <Link href="/dashboard/upstream/new">
+                  <Link to="/app/upstream/new">
                     <Plus className="mr-2 h-4 w-4" />
                     Add Upstream
                   </Link>
